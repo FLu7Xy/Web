@@ -18,31 +18,27 @@ On Android Chrome and iPhone Safari, test each app choice with its app installed
 
 ## Deploy with Cloudflare Workers
 
-[Production](https://personal-web.flu7xy.workers.dev/) uses Workers Static Assets. Workers Builds watches `main` on [FLu7Xy/Personal-Web](https://github.com/FLu7Xy/Personal-Web). The project root is `/`, the build command is `exit 0` and the deploy command is `npx wrangler deploy`. No local build is needed.
+[FLuX](https://website.flu7xy.workers.dev/) runs on the `website` Worker. Use `FLu7Xy/Personal-Web` and production branch `main` for GitHub deployments.
 
-[.assetsignore](.assetsignore) lists the public files. Add a matching `!/` entry when adding a new asset. Keep [the font license](assets/OFL.txt) with the font. Cloudflare reads [_headers](_headers) separately. Keep the resource policy there in sync with the HTML policy used in local previews. The response header also blocks framing.
+The site files are in the repository root. [.assetsignore](.assetsignore) lists the public files for Workers Static Assets. Add a matching entry when adding a new asset. Keep the font license with the font. Cloudflare reads [_headers](_headers) separately.
 
 ### Verify a push
 
-1. After pushing, open the Worker's **Deployments** tab. Look for a successful build triggered by the push to `main` with the same commit as `git rev-parse --short HEAD`. A manual deployment only verifies that the build ran.
-2. Run these read-only checks in PowerShell. Expect HTTPS 200 with the security headers, followed by 404 for the README. The final command should print the same revision as `git rev-parse HEAD`.
+Check that the production deployment for the `website` Worker shows the same commit as `git rev-parse --short HEAD`. In PowerShell, expect HTTPS 200 with the security headers and 404 for the README.
 
 ```powershell
-$site = 'https://personal-web.flu7xy.workers.dev'
+$site = 'https://website.flu7xy.workers.dev'
 curl.exe -fsSI "$site/"
 curl.exe -sS -o NUL -w "%{http_code}\n" "$site/README.md"
-curl.exe -fsS -H "Accept: application/vnd.github.sha" https://api.github.com/repos/FLu7Xy/Personal-Web/commits/main
 ```
 
-Share the HTTPS URL. [HSTS](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Strict-Transport-Security) tells browsers to use HTTPS for the next year after a secure visit. It does not redirect a first HTTP request. The static site has no server-side HTTP redirect.
+Keep the resource policy in [_headers](_headers) in sync with the HTML policy used in local previews. The response header also blocks framing.
 
-If moving to `links.flu7xy.workers.dev`, first plan how to keep the old address working. Update the production origin in [analytics.js](analytics.js), Umami's website domain, these checks and any public profile links together. Sharing and Android fallback links use the current site automatically.
+## Verify Umami Cloud
 
-## Activate Umami Cloud
+The public Website ID is on the `analytics.js` script in [index.html](index.html). The site calls [Umami's event API](https://docs.umami.is/docs/api/sending-stats) directly. Adding a second tracker would double-count visits.
 
-1. Use the [free Hobby plan](https://umami.is/pricing) in [Umami Cloud](https://cloud.umami.is/) and choose **Websites → Add website**. Enter `personal-web.flu7xy.workers.dev` and save.
-2. Open **Edit → Tracking code** and copy just the public `data-website-id` value. Paste it into the empty `data-website-id=""` on the `analytics.js` line in [index.html](index.html). The existing code calls [Umami's event API](https://docs.umami.is/docs/api/sending-stats) directly. Adding another tracker would count visits twice.
-3. Push to `main`. After the deployment, visit the live page, tap a link and check Umami's Realtime view. To distinguish visits from social bios, append `?utm_source=instagram&utm_medium=bio` or `?utm_source=youtube&utm_medium=bio` to your page URL.
+Set the website domain in Umami to `website.flu7xy.workers.dev`. After a successful Worker deployment, visit https://website.flu7xy.workers.dev/, follow one link and check Umami's Realtime view for a page view and a click. To distinguish visits from social bios, append `?utm_source=instagram&utm_medium=bio` or `?utm_source=youtube&utm_medium=bio` to your page URL.
 
 [analytics.js](analytics.js) records one page view on load. The four click events are `Open Synthesis Labs`, `Open YouTube`, `Open Instagram` and `Open X`. Filter by the `method` property for `app` or `browser`. Opening or dismissing the chooser and copying links do not count. Clicks indicate intent only. An app may fail to launch and a visitor may leave without joining.
 
