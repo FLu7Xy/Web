@@ -2,9 +2,8 @@
   const website = document.currentScript.dataset.websiteId.trim();
   const validId = /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(website);
   const host = location.hostname;
-  const preview = host === "localhost" || host === "[::1]" || host.startsWith("127.")
-    || host.endsWith(".localhost") || /\.\w[\w-]*\.pages\.dev$/.test(host);
-  if (!validId || location.protocol !== "https:" || preview
+  // Keep local copies and Worker preview URLs out of production analytics.
+  if (!validId || location.origin !== "https://personal-web.flu7xy.workers.dev"
       || navigator.doNotTrack === "1" || navigator.globalPrivacyControl) return;
 
   // Keep only campaign labels and the referring origin. Drop full URLs, fragments

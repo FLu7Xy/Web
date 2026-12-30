@@ -1,0 +1,25 @@
+# The repository root is the Workers static asset directory.
+# Only publish the site, its artwork and the bundled font license.
+/*
+!/index.html
+!/style.css
+!/analytics.js
+!/mobile.js
+!/share.js
+!/assets/
+/assets/*
+!/assets/arrow.svg
+!/assets/aura-small.webp
+!/assets/aura.webp
+!/assets/banner.webp
+!/assets/glowing-f-touch.png
+!/assets/glowing-f.png
+!/assets/glowing-f.svg
+!/assets/instagram.svg
+!/assets/mark.svg
+!/assets/OFL.txt
+!/assets/profile.webp
+!/assets/roblox.svg
+!/assets/space-grotesk.woff2
+!/assets/x.svg
+!/assets/youtube.svg

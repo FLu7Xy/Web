@@ -1,10 +1,9 @@
 (() => {
   const menu = document.querySelector("#open-menu");
   const android = /Android/i.test(navigator.userAgent);
-  const mobile = android || /iPhone|iPad|iPod/i.test(navigator.userAgent)
-    || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)
-    || matchMedia("(pointer: coarse) and (hover: none)").matches;
-  if (!mobile || typeof menu.showModal !== "function") return;
+  const ios = /iPhone|iPad|iPod/i.test(navigator.userAgent)
+    || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  if ((!android && !ios) || typeof menu.showModal !== "function") return;
 
   const app = menu.querySelector(".open-app");
   const web = menu.querySelector(".open-web");
