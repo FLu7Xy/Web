@@ -1,25 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 620">
   <defs>
-    <linearGradient id="rim" x2=".4" y2="1">
-      <stop stop-color="#fcffff"/>
-      <stop offset=".34" stop-color="#749fff"/>
-      <stop offset=".66" stop-color="#1929aa"/>
-      <stop offset="1" stop-color="#646eff"/>
-    </linearGradient>
-    <radialGradient id="orb" cx=".32" cy=".07" r="1">
-      <stop stop-color="#759fff"/>
-      <stop offset=".38" stop-color="#294aff"/>
-      <stop offset=".76" stop-color="#1318aa"/>
-      <stop offset=".9" stop-color="#080d63"/>
-      <stop offset="1" stop-color="#333dea"/>
-    </radialGradient>
-    <linearGradient id="silver" x2=".25" y2="1">
-      <stop stop-color="white"/>
-      <stop offset=".6" stop-color="#eef5ff"/>
-      <stop offset="1" stop-color="#9bbaff"/>
+    <linearGradient id="gold" x2=".2" y2=".5">
+      <stop stop-color="#ffb24e"/>
+      <stop offset=".58" stop-color="#ffdf91"/>
+      <stop offset="1" stop-color="#fffbed"/>
     </linearGradient>
   </defs>
-  <circle cx="60" cy="60" r="59.7" fill="url(#rim)"/>
-  <circle cx="60" cy="60" r="58" fill="url(#orb)"/>
-  <path fill="url(#silver)" d="M29 46 44 31H99L84 46ZM44 53H78L64 67H52L27 96Z"/>
+  <path fill="url(#gold)" d="M5 355 134 105 614 4 486 101 180 172 122 285Z"/>
+  <path fill="url(#gold)" d="M24 615 156 274 415 214 314 306 212 336Z"/>
 </svg>

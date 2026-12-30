@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 768" width="768" height="768">
+  <defs>
+    <linearGradient id="night" x2=".65" y2="1">
+      <stop stop-color="#632bb1"/>
+      <stop offset=".33" stop-color="#1c0b47"/>
+      <stop offset=".75" stop-color="#130632"/>
+      <stop offset="1" stop-color="#4f20a3"/>
+    </linearGradient>
+    <linearGradient id="gold" x2=".25" y2=".72">
+      <stop stop-color="#ffae30"/>
+      <stop offset=".52" stop-color="#fff0ba"/>
+      <stop offset=".78" stop-color="#fffdf2"/>
+      <stop offset="1" stop-color="#ffce70"/>
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="35"/>
+    </filter>
+    <clipPath id="tile"><rect width="768" height="768" rx="168"/></clipPath>
+    <path id="f" d="M5 355 134 105 614 4 486 101 180 172 122 285Z M24 615 156 274 415 214 314 306 212 336Z"/>
+  </defs>
+  <g clip-path="url(#tile)">
+    <rect width="768" height="768" fill="url(#night)"/>
+    <g transform="translate(82 72)">
+      <use href="#f" fill="#ff7126" stroke="#ff6725" stroke-width="24" filter="url(#glow)"/>
+      <use href="#f" fill="url(#gold)" stroke="#ffe3a1" stroke-width="10" stroke-linejoin="round"/>
+    </g>
+  </g>
+</svg>

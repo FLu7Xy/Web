@@ -1,7 +1,7 @@
 const links = document.querySelectorAll("nav a");
 const shortcuts = document.querySelector(".shortcuts");
 const share = document.querySelector(".share");
-const dialog = document.querySelector("dialog");
+const dialog = document.querySelector("#share-menu");
 const statusLine = dialog.querySelector('[role="status"]');
 const fallback = dialog.querySelector("input");
 
@@ -53,8 +53,10 @@ if (typeof dialog.showModal === "function") {
     statusLine.textContent = "Choose a link to copy.";
     dialog.showModal();
   });
-  dialog.querySelector(".close").addEventListener("click", () => dialog.close());
-  dialog.addEventListener("click", (event) => {
-    if (event.target === dialog) dialog.close();
-  });
+  for (const menu of document.querySelectorAll("dialog")) {
+    menu.querySelector(".close").addEventListener("click", () => menu.close());
+    menu.addEventListener("click", (event) => {
+      if (event.target === menu) menu.close();
+    });
+  }
 }

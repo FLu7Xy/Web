@@ -3,14 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; script-src 'self'; connect-src https://gateway.umami.is/api/send; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
-  <meta name="theme-color" content="#030408">
+  <meta name="theme-color" content="#0e0729">
   <meta name="description" content="FLuX, Roblox developer and creator of Steal For AI. Join Synthesis Labs and find my socials.">
-  <title>FLuX — Links</title>
-  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <title>FLuX</title>
+  <link rel="icon" href="assets/glowing-f.png" type="image/png" sizes="64x64">
+  <link rel="icon" href="assets/glowing-f.svg" type="image/svg+xml" sizes="any">
+  <link rel="apple-touch-icon" href="assets/glowing-f-touch.png" sizes="180x180">
   <link rel="stylesheet" href="style.css">
   <script defer src="share.js"></script>
+  <script defer src="mobile.js"></script>
+  <!-- Paste the public Umami Website ID between the empty quotes to enable analytics. -->
+  <script defer src="analytics.js" data-website-id=""></script>
 </head>
 <body>
   <button class="share" type="button" aria-label="Share links" aria-haspopup="dialog" hidden>
@@ -21,7 +26,7 @@
   </button>
   <main>
     <header>
-      <img class="avatar" src="assets/mark.svg" alt="" width="112" height="112">
+      <img class="avatar" src="assets/profile.webp" alt="" width="120" height="120" fetchpriority="high">
       <h1>FLuX</h1>
       <p>Roblox developer &amp; creator of <strong>Steal For AI</strong></p>
       <div class="shortcuts" hidden></div>
@@ -29,31 +34,27 @@
 
     <!-- Edit each destination here. The shortcuts and sharing menu use these same links. -->
     <nav aria-label="My links">
-      <a class="featured" href="https://www.roblox.com/communities/790113946/Synthesis-Labs#!/about" target="_blank" rel="noopener noreferrer">
+      <a class="featured" data-destination="Synthesis Labs" href="https://www.roblox.com/communities/790113946/Synthesis-Labs#!/about" target="_blank" rel="noopener noreferrer">
         <img src="assets/roblox.svg" alt="" width="30" height="30">
         <span>Synthesis Labs<small>Join my Roblox community</small></span>
       </a>
-      <a href="https://www.youtube.com/@FLu7Xy" target="_blank" rel="noopener noreferrer">
+      <a data-destination="YouTube" href="https://www.youtube.com/@FLu7Xy" target="_blank" rel="noopener noreferrer">
         <img src="assets/youtube.svg" alt="" width="29" height="29">
         <span>YouTube</span>
       </a>
-      <a href="https://www.instagram.com/flu7xy/" target="_blank" rel="noopener noreferrer">
+      <a data-destination="Instagram" href="https://www.instagram.com/flu7xy/" target="_blank" rel="noopener noreferrer">
         <img src="assets/instagram.svg" alt="" width="25" height="25">
         <span>Instagram</span>
       </a>
-      <a href="https://x.com/FLu7Xy" target="_blank" rel="noopener noreferrer">
+      <a data-destination="X" href="https://x.com/FLu7Xy" target="_blank" rel="noopener noreferrer">
         <img src="assets/x.svg" alt="" width="23" height="23">
         <span>X (Twitter)</span>
       </a>
-      <a href="https://github.com/FLu7Xy" target="_blank" rel="noopener noreferrer">
-        <img src="assets/github.svg" alt="" width="26" height="26">
-        <span>GitHub</span>
-      </a>
     </nav>
-    <footer aria-hidden="true"><i></i></footer>
+    <footer aria-hidden="true"><img src="assets/mark.svg" alt="" width="30" height="30"></footer>
   </main>
 
-  <dialog aria-labelledby="share-title">
+  <dialog id="share-menu" aria-labelledby="share-title">
     <div class="sheet">
       <div class="heading">
         <h2 id="share-title">Share FLuX</h2>
@@ -66,6 +67,32 @@
       <div class="choices"></div>
       <p role="status">Choose a link to copy.</p>
       <input type="text" aria-label="Link to copy" readonly hidden>
+    </div>
+  </dialog>
+
+  <dialog id="open-menu" aria-labelledby="open-title">
+    <div class="sheet">
+      <div class="heading">
+        <h2 id="open-title"></h2>
+        <button type="button" class="close" aria-label="Close">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="m4 4 12 12M4 16 16 4"/>
+          </svg>
+        </button>
+      </div>
+      <a class="open-app" rel="noreferrer noopener" autofocus>
+        <img alt="" width="24" height="24">
+        <span>Open in app</span>
+      </a>
+      <a class="open-web" target="_blank" rel="noreferrer noopener">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+          <circle cx="12" cy="12" r="9.5"/>
+          <ellipse cx="12" cy="12" rx="4.3" ry="9.5"/>
+          <path d="M2.5 12h19"/>
+        </svg>
+        Open in browser
+      </a>
+      <p role="status" hidden></p>
     </div>
   </dialog>
 </body>
